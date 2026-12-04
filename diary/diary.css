@@ -94,6 +94,12 @@ h1 {
 .body ol { margin: 1.55em 0; padding-left: 1.4em; }
 .body li { padding-left: 4px; }
 
+.body hr {
+  height: 0; border: 0;
+  border-top: 1px solid var(--rule-2);
+  margin: 2.8em 0;
+}
+
 .body figure { margin: 2.2em 0; }
 .body img {
   display: block;
