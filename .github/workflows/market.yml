@@ -1,0 +1,41 @@
+name: 시장 데이터 갱신
+
+# 매시 17분에 시세를 받아 data/market.json 을 고친다. 값이 바뀌었을 때만 커밋한다.
+# 예약 실행은 기본 브랜치(main)에서만 돈다.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - "scripts/update_market.py"
+      - ".github/workflows/market.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: market-data-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 시세 받기
+        run: python3 scripts/update_market.py
+
+      - name: 바뀌었으면 커밋
+        run: |
+          git add data/market.json
+          if git diff --cached --quiet; then
+            echo "바뀐 값이 없습니다."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "시장 데이터 갱신"
+          git push
