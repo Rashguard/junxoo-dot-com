@@ -1,586 +1,465 @@
 <!DOCTYPE html>
-<html lang="ko-KR">
+<html lang="ko">
 <head>
-  <!-- 1. 필수 기본 세팅 -->
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>한정수 HAN Jung-su</title>
 
-  <!-- 2. 타이틀 -->
-  <title>HAN Jung-su — Links</title>
-
-  <!-- 3. favicon 및 폰트 -->
   <link rel="icon" href="sesang.ico" type="image/x-icon" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=Noto+Serif+KR:wght@400;500&display=swap" />
-  <link rel="stylesheet"
-    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400&family=Hahmlet:wght@300..600&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 
-  <!-- 4. SEO & 기본 설명 -->
-  <meta name="description" content="HAN Jung-su's Official Link Page: Investor, Producer, Author." />
-  <meta name="theme-color" content="#08080a" />
+  <meta name="description" content="한정수 HAN Jung-su. Investor, Storyteller. 투자일기와 책, 칼럼, 지금 보는 시장 지표를 볼 수 있습니다." />
+  <meta name="theme-color" content="#090b14" />
 
-  <!-- 5. Open Graph -->
-  <meta property="og:title" content="HAN Jung-su Connect" />
-  <meta property="og:description" content="Follow HAN Jung-su's work" />
+  <meta property="og:title" content="한정수 HAN Jung-su" />
+  <meta property="og:description" content="투자일기와 책, 칼럼, 지금 보는 시장 지표" />
   <meta property="og:image" content="https://junxoo.com/og-image.png" />
   <meta property="og:url" content="https://junxoo.com" />
   <meta property="og:type" content="website" />
-
-  <!-- 6. Twitter card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="HAN Jung-su Connect" />
-  <meta name="twitter:description" content="Follow HAN Jung-su's work" />
+  <meta name="twitter:title" content="한정수 HAN Jung-su" />
+  <meta name="twitter:description" content="투자일기와 책, 칼럼, 지금 보는 시장 지표" />
   <meta name="twitter:image" content="https://junxoo.com/og-image.png" />
 
   <style>
+    /* 밤하늘 한 장. 왼쪽에 글, 오른쪽에 지평선 위로 뜬 해.
+       주황은 해와 그래프 끝점에만 쓴다. 좁은 화면에서는 하늘이 위로 간다. */
     :root {
-      --bg:        #08080a;
-      --surface:   rgba(255, 255, 255, 0.045);
-      --surface-2: rgba(255, 255, 255, 0.08);
-      --border:    rgba(255, 255, 255, 0.10);
-      --border-2:  rgba(255, 255, 255, 0.18);
-      --ink:       #f4f3f1;
-      --muted:     #9b9a97;
-      --faint:     #6a6a68;
-      --accent:    #fa5a00;
-      --accent-lo: rgba(250, 90, 0, 0.14);
-      --radius:    18px;
-      --ease:      cubic-bezier(0.22, 1, 0.36, 1);
+      --night:     #090b14;
+      --ink:       #f4f0e8;
+      --ink-2:     rgba(244, 240, 232, 0.74);
+      --ink-3:     rgba(244, 240, 232, 0.55);
+      --rule:      rgba(244, 240, 232, 0.14);
+      --rule-2:    rgba(244, 240, 232, 0.42);
+      --champagne: #e7d1a8;
+      --ember:     #fa5a00;
+      --up:        #ff7a66;   /* 한국식: 상승 빨강 */
+      --down:      #7fa8ff;   /* 하락 파랑 */
+
+      --latin: 'Fraunces', Georgia, serif;
+      --serif: 'Hahmlet', 'Noto Serif KR', 'Noto Serif CJK KR', 'Apple SD Gothic Neo', serif;
+      --sans:  'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont,
+               'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', sans-serif;
+
+      --gutter: clamp(22px, 5vw, 72px);
+      /* 해의 위치(하늘 영역 기준). 캔버스가 읽어 간다 */
+      --sun-x: 56%;
+      --sun-y: 68%;
     }
 
     * { box-sizing: border-box; }
-
     html { -webkit-text-size-adjust: 100%; }
 
     body {
       margin: 0;
-      background: var(--bg);
+      background: var(--night);
       color: var(--ink);
-      font-family: 'Pretendard Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-family: var(--sans);
+      font-size: 16.5px;
+      line-height: 1.75;
+      word-break: keep-all;
+      overflow-wrap: break-word;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
-      overflow: hidden;
     }
 
-    /* ===== Ambient background ===== */
-    .aura {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background:
-        radial-gradient(60% 50% at 12% 8%, rgba(250, 90, 0, 0.08), transparent 70%),
-        radial-gradient(50% 45% at 95% 100%, rgba(70, 90, 160, 0.10), transparent 70%);
-    }
-    /* fine grain for richness */
-    .grain {
-      position: fixed;
-      inset: -50%;
-      z-index: 1;
-      pointer-events: none;
-      opacity: 0.035;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 2px; }
 
-    /* ===== Layout ===== */
-    .container {
-      position: relative;
-      z-index: 2;
+    /* ───── 틀 ───── */
+    .page {
       display: grid;
-      grid-template-columns: minmax(560px, 1fr) 1.05fr;
-      height: 100vh;
-      height: 100dvh;
+      grid-template-columns: minmax(520px, 1fr) 1.05fr;
+      align-items: start;
     }
 
-    /* ---- Info column ---- */
     .info {
       position: relative;
-      height: 100%;
-      overflow-y: auto;
-      padding: clamp(48px, 6vw, 96px) clamp(36px, 4.5vw, 84px);
-      scrollbar-width: thin;
-      scrollbar-color: var(--border-2) transparent;
+      z-index: 1;
+      min-height: 100vh;
+      padding: clamp(52px, 8vh, 96px) clamp(32px, 4.5vw, 72px) 48px;
     }
-    .info::-webkit-scrollbar { width: 8px; }
-    .info::-webkit-scrollbar-thumb {
-      background: var(--border-2);
-      border-radius: 99px;
+    .col { max-width: 600px; margin: 0 auto; }
+
+    /* ───── 밤하늘 ───── */
+    .sky {
+      position: sticky;
+      top: 0;
+      z-index: 0;
+      height: 100vh;
+      height: 100dvh;
+      background: var(--night);
+      color: var(--ink);
+    }
+    .sky canvas {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      display: block;
+    }
+    /* 왼쪽 글 칸과 선 없이 이어지도록 */
+    .sky::before {
+      content: "";
+      position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(to right, var(--night) 0%, rgba(9, 11, 20, 0.4) 16%, transparent 40%);
+      pointer-events: none;
     }
 
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      font-size: 11.5px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--faint);
-      margin-bottom: 22px;
-    }
-    .eyebrow .dot {
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 0 4px var(--accent-lo);
+    .epigraph {
+      position: absolute; z-index: 2;
+      right: clamp(24px, 3.4vw, 56px);
+      bottom: clamp(28px, 4.5vh, 56px);
+      margin: 0;
+      max-width: 23em;
+      text-align: right;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(14px, 1.05vw, 16px);
+      line-height: 2.05;
+      color: rgba(244, 240, 232, 0.62);
+      text-wrap: balance;
     }
 
+    /* ───── 이름 ───── */
     h1 {
-      font-family: 'Pretendard Variable', 'Inter', sans-serif;
-      font-weight: 650;
-      font-size: clamp(38px, 4.6vw, 58px);
-      line-height: 1.04;
-      letter-spacing: -0.025em;
-      margin: 0 0 6px;
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 300;
+      font-size: clamp(60px, 6.4vw, 96px);
+      line-height: 1;
+      letter-spacing: -0.035em;
     }
     h1 .latin {
       display: block;
-      font-family: 'Fraunces', Georgia, serif;
+      margin-top: 0.3em;
+      font-family: var(--latin);
       font-style: italic;
       font-size: 0.46em;
       font-weight: 400;
-      letter-spacing: 0.03em;
-      color: var(--muted);
-      margin-top: 12px;
+      line-height: 1.2;
+      letter-spacing: 0.01em;
+      color: var(--ink-3);
     }
-
-    .bio {
-      color: var(--muted);
-      line-height: 1.72;
-      font-size: 15.5px;
-      max-width: 46ch;
-      margin: 26px 0 6px;
-    }
-    .bio .role {
-      color: var(--ink);
-      font-weight: 500;
-    }
-
-    .white-link {
-      color: var(--ink);
-      text-decoration: none;
-      font-weight: 500;
-      border-bottom: 1px solid var(--border-2);
-      transition: border-color 0.25s var(--ease), color 0.25s var(--ease);
-    }
-    .white-link:hover {
-      color: #fff;
-      border-color: var(--accent);
-    }
-
-    .section-title {
-      margin: 38px 0 16px;
-      font-size: 11.5px;
-      letter-spacing: 0.18em;
-      color: var(--faint);
-      text-transform: uppercase;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-    .section-title::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(to right, var(--border), transparent);
-    }
-
-    .buttons {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    /* ---- Buttons ---- */
-    .btn {
-      position: relative;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      max-width: 560px;
-      padding: 15px 22px 15px 16px;
-      border-radius: var(--radius);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--ink);
-      text-decoration: none;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      transition: transform 0.35s var(--ease), background 0.35s var(--ease),
-                  border-color 0.35s var(--ease), box-shadow 0.35s var(--ease);
-      will-change: transform;
-    }
-    .btn:hover {
-      transform: translateY(-3px);
-      background: var(--surface-2);
-      border-color: var(--border-2);
-      box-shadow: 0 14px 36px -16px rgba(0, 0, 0, 0.8);
-    }
-    .btn:active { transform: translateY(-1px); }
-
-    .btn .arrow {
-      margin-left: auto;
-      color: var(--faint);
-      opacity: 0;
-      transform: translateX(-6px);
-      transition: opacity 0.35s var(--ease), transform 0.35s var(--ease), color 0.35s var(--ease);
-    }
-    .btn:hover .arrow {
-      opacity: 1;
-      transform: translateX(0);
+    .lede {
+      margin: 20px 0 0;
+      font-family: var(--latin);
+      font-style: italic;
+      font-size: clamp(19px, 1.5vw, 22px);
+      line-height: 1.5;
       color: var(--ink);
     }
 
-    .btn-icon {
-      width: 42px;
-      height: 42px;
-      flex-shrink: 0;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid var(--border);
-      color: var(--ink);
+    /* ───── 구역 ───── */
+    .sec { margin-top: clamp(52px, 8vh, 76px); }
+    .sec-head {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+      margin-bottom: 6px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule-2);
     }
-    .btn-icon svg { width: 19px; height: 19px; display: block; }
-
-    .btn-content { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-    .btn-content strong { font-weight: 600; font-size: 14.5px; letter-spacing: -0.005em; }
-    .btn-content span { color: var(--faint); font-size: 12px; letter-spacing: 0.01em; }
-
-    /* live follower figures, set like a small engraved counter */
-    .stat {
-      margin-left: auto;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 2px;
-      flex-shrink: 0;
-      padding-left: 14px;
-      text-align: right;
-    }
-    .stat b {
-      font-weight: 650;
-      font-size: 15px;
-      letter-spacing: -0.01em;
-      color: var(--ink);
-      font-variant-numeric: tabular-nums;
-    }
-    .stat i {
-      font-style: normal;
-      font-size: 10px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--faint);
-    }
-    .stat + .arrow { margin-left: 12px; }
-
-    /* Featured / brand-accent button */
-    .btn-orange {
-      background: linear-gradient(135deg, #fa5a00, #ff7d2e);
-      border-color: rgba(255, 255, 255, 0.18);
-      box-shadow: 0 10px 30px -12px rgba(250, 90, 0, 0.65);
-    }
-    .btn-orange:hover {
-      background: linear-gradient(135deg, #ff6a14, #ff8a3d);
-      box-shadow: 0 18px 42px -14px rgba(250, 90, 0, 0.75);
-    }
-    .btn-orange .btn-icon {
-      background: rgba(255, 255, 255, 0.18);
-      border-color: rgba(255, 255, 255, 0.28);
-    }
-    .btn-orange .btn-content span { color: rgba(255, 255, 255, 0.78); }
-    .btn-orange .arrow { color: rgba(255, 255, 255, 0.7); }
-
-    .footer {
-      margin-top: 46px;
-      font-size: 12px;
-      color: var(--faint);
-      letter-spacing: 0.02em;
-    }
-
-    /* ---- Art column ---- */
-    .artwork {
-      position: relative;
-      height: 100%;
-      overflow: hidden;
-    }
-    .artwork canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-    /* left feather into the dark column */
-    .artwork::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      background: linear-gradient(to right, var(--bg) 0%, rgba(8,8,10,0.3) 18%, transparent 42%);
-      pointer-events: none;
-    }
-    /* soft vignette, like a framed print */
-    .artwork::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      box-shadow: inset 0 0 140px 20px rgba(4, 4, 6, 0.55);
-      pointer-events: none;
-    }
-
-    /* quote, set like an engraved plate beside the artwork */
-    .art-caption {
-      position: absolute;
-      right: clamp(24px, 3.4vw, 52px);
-      bottom: clamp(24px, 3.2vw, 46px);
-      z-index: 3;
-      max-width: min(36ch, 72%);
-      text-align: right;
-      pointer-events: none;
-    }
-    .art-caption::before {
-      content: "";
-      display: inline-block;
-      width: 40px;
-      height: 1px;
-      background: linear-gradient(to left, rgba(231, 209, 168, 0.55), transparent);
-      margin-bottom: 16px;
-    }
-    .art-caption .quote {
+    .sec-head h2 {
       margin: 0;
-      font-family: 'Noto Serif KR', 'Pretendard Variable', serif;
-      font-weight: 400;
-      font-size: clamp(13px, 1.05vw, 15.5px);
-      line-height: 2.05;
-      letter-spacing: 0.015em;
-      color: rgba(244, 240, 232, 0.66);
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 22px;
+      line-height: 1.35;
+      letter-spacing: -0.01em;
+    }
+    .sec-head p { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--ink-3); text-align: right; }
+
+    /* 투자일기 */
+    .entry {
+      display: block;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--rule);
+      text-decoration: none;
+    }
+    .entry h3 {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(19px, 1.55vw, 22px);
+      line-height: 1.5;
+      letter-spacing: -0.01em;
       text-wrap: balance;
     }
-    .art-caption .quote .em {
-      color: rgba(248, 240, 226, 0.92);
-    }
+    .entry:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 7px; }
+    .entry p { margin: 8px 0 0; font-size: 14px; line-height: 1.6; color: var(--ink-3); }
 
-    /* ===== Entrance animation ===== */
-    @keyframes rise {
-      from { opacity: 0; transform: translateY(16px); }
-      to   { opacity: 1; transform: translateY(0); }
+    .join {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px;
+      padding-top: 22px;
     }
-    .reveal { opacity: 0; animation: rise 0.8s var(--ease) forwards; }
-    .d1 { animation-delay: 0.05s; }
-    .d2 { animation-delay: 0.13s; }
-    .d3 { animation-delay: 0.21s; }
-    .d4 { animation-delay: 0.29s; }
-    .d5 { animation-delay: 0.37s; }
-    .d6 { animation-delay: 0.45s; }
-    .d7 { animation-delay: 0.53s; }
-
-    @media (prefers-reduced-motion: reduce) {
-      .reveal { animation: none; opacity: 1; transform: none; }
+    .join p { margin: 0; font-size: 15px; color: var(--ink-2); }
+    .button {
+      display: inline-block;
+      padding: 13px 24px;
+      background: var(--ink);
+      color: var(--night);
+      border-radius: 3px;
+      font-size: 15px; font-weight: 600; line-height: 1.4;
+      text-decoration: none;
+      transition: background 0.2s;
     }
+    .button:hover { background: #ffffff; }
 
-    /* ===== Responsive ===== */
-    @media (max-width: 1024px) {
-      body { overflow: auto; }
-      .container {
-        display: flex;
-        flex-direction: column;
-        height: auto;
-        min-height: 100dvh;
-      }
-      .artwork {
-        order: 1;
-        height: min(52vh, 440px);
-        border-radius: 0 0 28px 28px;
-      }
-      .artwork::before {
-        background: linear-gradient(to top, var(--bg) 2%, rgba(8,8,10,0.18) 30%, transparent 58%);
-      }
-      .art-caption {
-        right: 22px;
-        bottom: 26px;
-        max-width: 78%;
-      }
-      .info {
-        order: 2;
-        height: auto;
-        overflow: visible;
-        padding: 36px 24px 64px;
-      }
-      .bio { max-width: none; }
-      .btn { max-width: none; }
+    /* 링크 */
+    .links {
+      display: grid;
+      grid-template-columns: 56px minmax(0, 1fr);
+      column-gap: 20px;
     }
+    .links h3 { margin: 0; padding-top: 13px; font-size: 14px; font-weight: 500; line-height: 1.7; color: var(--ink-3); }
+    .links ul { list-style: none; margin: 0; padding: 0; }
+    .links ul:not(:last-child) { padding-bottom: 18px; }
+    .links li + li a { border-top: 1px solid var(--rule); }
+    .links a {
+      display: flex; justify-content: space-between; align-items: baseline; gap: 18px;
+      padding: 12px 0;
+      text-decoration: none;
+      line-height: 1.6;
+    }
+    .links a strong { font-weight: 550; }
+    .links a:hover strong { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+    .links a span { flex-shrink: 0; font-size: 14px; color: var(--ink-3); text-align: right; font-variant-numeric: tabular-nums; }
 
+    /* 시장 모니터 */
+    .gauges {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: 40px;
+    }
+    .gauge { padding: 20px 0 22px; border-bottom: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
+    .gauge-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+    .gauge h3 { margin: 0; font-size: 15.5px; font-weight: 600; line-height: 1.5; }
+    .gauge .asof { flex-shrink: 0; font-size: 12.5px; color: var(--ink-3); }
+    .gauge .now {
+      margin-top: 8px;
+      font-size: 28px; font-weight: 500;
+      line-height: 1.15; letter-spacing: -0.02em;
+    }
+    .gauge .unit { margin-left: 3px; font-size: 14px; font-weight: 400; letter-spacing: 0; color: var(--ink-3); }
+    .gauge .delta {
+      display: flex; flex-wrap: wrap; gap: 0 12px;
+      margin-top: 6px;
+      min-height: 1.5em;
+      font-size: 13.5px; line-height: 1.5;
+      color: var(--ink-2);
+    }
+    .gauge .delta b { font-weight: 500; }
+    .gauge .up   { color: var(--up); }
+    .gauge .down { color: var(--down); }
+
+    .spark { position: relative; height: 44px; margin: 14px 4px 0 0; }
+    .spark svg { width: 100%; height: 100%; display: block; overflow: visible; }
+    .spark .line { fill: none; stroke: var(--ink); stroke-width: 1.3; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+    .spark .base { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 2 4; vector-effect: non-scaling-stroke; }
+    .spark .dot {
+      position: absolute; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--ember);
+      transform: translate(-50%, -50%);
+    }
+    .spark .base-label {
+      position: absolute; right: 0;
+      padding-top: 2px;
+      font-size: 11.5px; line-height: 1.3;
+      color: var(--ink-3);
+    }
+    .gauge .note { margin: 12px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--ink-3); }
+
+    .sources { margin: 16px 0 0; font-size: 12.5px; line-height: 1.7; color: var(--ink-3); }
+    .sources a { text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+    .foot {
+      margin-top: clamp(52px, 8vh, 76px);
+      padding-top: 20px;
+      border-top: 1px solid var(--rule);
+      font-size: 13px; line-height: 1.75;
+      color: var(--ink-3);
+    }
+    .foot p { margin: 0; }
+
+    /* ───── 좁은 화면: 하늘이 위, 종이가 아래 ───── */
+    @media (max-width: 960px) {
+      :root { --sun-x: 74%; --sun-y: 84%; --sky-h: max(80vh, 540px); }
+      @supports (height: 1svh) { :root { --sky-h: max(80svh, 540px); } }
+
+      .page { display: flex; flex-direction: column; align-items: stretch; position: relative; }
+
+      .sky {
+        order: -1;
+        position: relative;
+        height: var(--sky-h);
+        overflow: hidden;
+      }
+      /* 아래쪽은 본문으로 스며들고, 이름이 놓이는 왼쪽 아래는 살짝 어둡게 */
+      .sky::before {
+        background:
+          linear-gradient(to top, var(--night) 0%, rgba(9, 11, 20, 0) 16%),
+          radial-gradient(70% 62% at 0% 100%, rgba(7, 9, 18, 0.62), transparent 72%);
+      }
+      .epigraph {
+        top: 34px; bottom: auto;
+        left: var(--gutter); right: var(--gutter);
+        text-align: left;
+        font-size: 13.5px;
+        line-height: 1.95;
+      }
+
+      .info { min-height: 0; padding: 0 var(--gutter) 48px; }
+      .col { position: relative; }
+
+      /* 이름과 소개는 하늘 위에 얹는다 */
+      .intro {
+        position: absolute; z-index: 2;
+        left: 0; right: 0;
+        bottom: 100%;
+        padding: 0 0 38px;
+      }
+      h1 { font-size: clamp(64px, 17vw, 92px); }
+      h1 .latin { color: var(--ink-2); }
+      .lede { font-size: 20px; }
+
+      .sec:first-of-type { margin-top: 0; padding-top: 36px; }
+    }
     @media (max-width: 520px) {
-      .artwork { height: min(48vh, 380px); }
-      h1 { font-size: 36px; }
-      .art-caption .quote { font-size: 12.5px; }
+      .gauges { grid-template-columns: minmax(0, 1fr); }
+      .links { grid-template-columns: 40px minmax(0, 1fr); column-gap: 14px; }
+      .join .button { width: 100%; text-align: center; }
     }
   </style>
 </head>
 <body>
-  <div class="aura"></div>
-  <div class="grain"></div>
-
-  <div class="container">
+  <div class="page">
     <main class="info">
-      <span class="eyebrow reveal d1"><span class="dot"></span>Investor · Storyteller</span>
+      <div class="col">
 
-      <h1 class="reveal d2">
-        한정수
-        <span class="latin">HAN Jung-su</span>
-      </h1>
+        <div class="intro">
+          <h1>한정수<span class="latin">HAN Jung-su</span></h1>
+          <p class="lede">Investor, Storyteller</p>
+        </div>
 
-      <p class="bio reveal d3">
-        <span class="role">Founder &amp; CEO</span> @
-        <a href="https://yeonducorp.com" class="white-link" target="_blank" rel="noopener noreferrer">YEONDU COMPANY</a>.<br>
-        <span class="role">Co-Founder</span> @
-        <a href="https://clubalpha.kr" class="white-link" target="_blank" rel="noopener noreferrer">CLUB ALPHA</a>.
-      </p>
+        <!-- 투자일기 -->
+        <section class="sec" id="diary">
+          <div class="sec-head">
+            <h2>투자일기</h2>
+            <p>회원에게 보내는 글 가운데 두 편을 공개합니다</p>
+          </div>
+          <a class="entry" href="https://fanding.kr/@sesang101/post/232980/" target="_blank" rel="noopener noreferrer">
+            <h3>AI 시장, 걱정보다 두근거림이 훨씬 큰 이유 (ft. 특이점)</h3>
+            <p>367화, 11월 23일</p>
+          </a>
+          <a class="entry" href="https://fanding.kr/@sesang101/post/235210/" target="_blank" rel="noopener noreferrer">
+            <h3>엔비디아와 아마존이 무료로 AI 모델을 푸는 비밀 (ft. Ergo)</h3>
+            <p>373화, 12월 2일</p>
+          </a>
+          <div class="join">
+            <p>투자일기는 세상학개론 투자전공반에서 매일 발행합니다.</p>
+            <a class="button" href="https://fanding.kr/@sesang101/" target="_blank" rel="noopener noreferrer">투자전공반 참여하기</a>
+          </div>
+        </section>
 
-      <!-- Study -->
-      <div class="section-title reveal d4">Study</div>
-      <div class="buttons reveal d4">
-        <a href="https://fanding.kr/@sesang101/" class="btn btn-orange" target="_blank" rel="noopener noreferrer">
-          <span class="btn-icon">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.5a3 3 0 0 0-2.1-2.13C19.1 5 12 5 12 5s-7.1 0-8.9.37A3 3 0 0 0 1 7.5 31 31 0 0 0 .7 12 31 31 0 0 0 1 16.5a3 3 0 0 0 2.1 2.13C4.9 19 12 19 12 19s7.1 0 8.9-.37A3 3 0 0 0 23 16.5 31 31 0 0 0 23.3 12 31 31 0 0 0 23 7.5ZM9.75 15.02V8.98L15.5 12l-5.75 3.02Z"/></svg>
-          </span>
-          <span class="btn-content">
-            <strong>세상학개론 '투자전공반' 참여하기</strong>
-            <span>fanding.kr/@sesang101</span>
-          </span>
-          <span class="arrow" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
-          </span>
-        </a>
+        <!-- 링크 -->
+        <section class="sec" id="links">
+          <div class="sec-head">
+            <h2>링크</h2>
+          </div>
+          <div class="links">
+            <h3>채널</h3>
+            <ul>
+              <li><a href="https://www.youtube.com/@sesang101" target="_blank" rel="noopener noreferrer">
+                <strong>YouTube 세상학개론</strong><span>구독자 <b data-stat="youtube"></b></span></a></li>
+              <li><a href="https://www.instagram.com/junxoo" target="_blank" rel="noopener noreferrer">
+                <strong>Instagram @junxoo</strong><span>팔로워 <b data-stat="instagram"></b></span></a></li>
+              <li><a href="https://www.linkedin.com/in/junxoo/" target="_blank" rel="noopener noreferrer">
+                <strong>LinkedIn 한정수</strong><span>linkedin.com/in/junxoo</span></a></li>
+            </ul>
+
+            <h3>책</h3>
+            <ul>
+              <li><a href="https://product.kyobobook.co.kr/detail/S000220923721" target="_blank" rel="noopener noreferrer">
+                <strong>인생을 바꾸는 투자학개론</strong><span>교보문고</span></a></li>
+              <li><a href="https://product.kyobobook.co.kr/detail/S000215699057" target="_blank" rel="noopener noreferrer">
+                <strong>파이어드: 부의 해방일지</strong><span>교보문고</span></a></li>
+              <li><a href="https://product.kyobobook.co.kr/detail/S000001767973" target="_blank" rel="noopener noreferrer">
+                <strong>나는 투자로 30년을 벌었다</strong><span>교보문고</span></a></li>
+            </ul>
+
+            <h3>칼럼</h3>
+            <ul>
+              <li><a href="https://www.chosun.com/membership/tag/hermes-insight/" target="_blank" rel="noopener noreferrer">
+                <strong>한정수의 헤르메스</strong><span>조선일보 칼럼 시리즈</span></a></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 시장 모니터 -->
+        <section class="sec" id="market">
+          <div class="sec-head">
+            <h2>시장 모니터</h2>
+            <p>실시간이 아닙니다</p>
+          </div>
+          <div class="gauges">
+            <div class="gauge" data-series="nasdaq">
+              <div class="gauge-top"><h3>나스닥 종합</h3><span class="asof"></span></div>
+              <div class="now">–</div>
+              <div class="delta"></div>
+              <div class="spark"></div>
+              <p class="note">기술주 시장 전체의 방향</p>
+            </div>
+            <div class="gauge" data-series="ant">
+              <div class="gauge-top"><h3>앤트로픽 (ANT)</h3><span class="asof"></span></div>
+              <div class="now">–</div>
+              <div class="delta"></div>
+              <div class="spark"></div>
+              <p class="note">상장한 프런티어 AI 기업의 주가</p>
+            </div>
+            <div class="gauge" data-series="us10y">
+              <div class="gauge-top"><h3>미국 10년물 금리</h3><span class="asof"></span></div>
+              <div class="now">–</div>
+              <div class="delta"></div>
+              <div class="spark"></div>
+              <p class="note">모든 자산 가격의 기준이 되는 금리</p>
+            </div>
+            <div class="gauge" data-series="b200">
+              <div class="gauge-top"><h3>B200 임대료</h3><span class="asof"></span></div>
+              <div class="now">–</div>
+              <div class="delta"></div>
+              <div class="spark"></div>
+              <p class="note">엔비디아 B200 한 장을 한 시간 빌리는 값</p>
+            </div>
+          </div>
+          <p class="sources">
+            그래프는 최근 약 90일, ANT는 상장일부터입니다.
+            나스닥과 금리는 FRED, B200은 <a href="https://data.ornn.com/markets/b200" target="_blank" rel="noopener noreferrer">Ornn OCPI-B200</a> 기준입니다.
+          </p>
+        </section>
+
+        <footer class="foot">
+          <p>이 페이지의 수치와 글은 정보 제공을 위한 것이며 투자 권유가 아닙니다.</p>
+          <p>© <span id="yr"></span> 한정수, junxoo.com</p>
+        </footer>
       </div>
-
-      <!-- Connect -->
-      <div class="section-title reveal d5">Connect</div>
-      <div class="buttons reveal d5">
-        <a href="https://www.youtube.com/@sesang101" class="btn" target="_blank" rel="noopener noreferrer">
-          <span class="btn-icon">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.5a3 3 0 0 0-2.1-2.13C19.1 5 12 5 12 5s-7.1 0-8.9.37A3 3 0 0 0 1 7.5 31 31 0 0 0 .7 12 31 31 0 0 0 1 16.5a3 3 0 0 0 2.1 2.13C4.9 19 12 19 12 19s7.1 0 8.9-.37A3 3 0 0 0 23 16.5 31 31 0 0 0 23.3 12 31 31 0 0 0 23 7.5ZM9.75 15.02V8.98L15.5 12l-5.75 3.02Z"/></svg>
-          </span>
-          <span class="btn-content">
-            <strong>YouTube @세상학개론</strong>
-            <span>youtube.com/@sesang101</span>
-          </span>
-          <span class="stat"><b data-stat="youtube"></b><i>구독자</i></span>
-          <span class="arrow" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
-          </span>
-        </a>
-
-        <a href="https://www.instagram.com/junxoo" class="btn" target="_blank" rel="noopener noreferrer">
-          <span class="btn-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>
-          </span>
-          <span class="btn-content">
-            <strong>Instagram @junxoo</strong>
-            <span>instagram.com/junxoo</span>
-          </span>
-          <span class="stat"><b data-stat="instagram"></b><i>팔로워</i></span>
-          <span class="arrow" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
-          </span>
-        </a>
-
-        <a href="https://www.linkedin.com/in/junxoo/" class="btn" target="_blank" rel="noopener noreferrer">
-          <span class="btn-icon">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.55V9h3.57v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
-          </span>
-          <span class="btn-content">
-            <strong>LinkedIn 한정수</strong>
-            <span>linkedin.com/in/junxoo</span>
-          </span>
-          <span class="arrow" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
-          </span>
-        </a>
-      </div>
-
-      <!-- Read -->
-      <div class="section-title reveal d6">Read</div>
-      <div class="buttons reveal d6">        
-        <a href="https://product.kyobobook.co.kr/detail/S000220923721" class="btn btn-orange" target="_blank" rel="noopener noreferrer">
-          <span class="btn-icon">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.5a3 3 0 0 0-2.1-2.13C19.1 5 12 5 12 5s-7.1 0-8.9.37A3 3 0 0 0 1 7.5 31 31 0 0 0 .7 12 31 31 0 0 0 1 16.5a3 3 0 0 0 2.1 2.13C4.9 19 12 19 12 19s7.1 0 8.9-.37A3 3 0 0 0 23 16.5 31 31 0 0 0 23.3 12 31 31 0 0 0 23 7.5ZM9.75 15.02V8.98L15.5 12l-5.75 3.02Z"/></svg>
-          </span>
-          <span class="btn-content">
-            <strong>인생을 바꾸는 투자학개론</strong>
-            <span>교보문고</span>
-          </span>
-          <span class="arrow" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
-          </span>
-        </a>
-        
-        <a href="https://product.kyobobook.co.kr/detail/S000215699057" class="btn" target="_blank" rel="noopener noreferrer">
-          <span class="btn-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
-          </span>
-          <span class="btn-content">
-            <strong>파이어드: 부의 해방일지</strong>
-            <span>교보문고</span>
-          </span>
-          <span class="arrow" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
-          </span>
-        </a>
-
-        <a href="https://product.kyobobook.co.kr/detail/S000001767973" class="btn" target="_blank" rel="noopener noreferrer">
-          <span class="btn-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
-          </span>
-          <span class="btn-content">
-            <strong>나는 투자로 30년을 벌었다</strong>
-            <span>교보문고</span>
-          </span>
-          <span class="arrow" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
-          </span>
-        </a>
-
-        <a href="https://www.chosun.com/membership/tag/hermes-insight/" class="btn" target="_blank" rel="noopener noreferrer">
-          <span class="btn-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
-          </span>
-          <span class="btn-content">
-            <strong>한정수의 헤르메스</strong>
-            <span>조선일보 칼럼 시리즈</span>
-          </span>
-          <span class="arrow" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
-          </span>
-        </a>
-      </div>
-
-      <p class="footer reveal d7">© <span id="yr"></span> HAN Jung-su · junxoo.com</p>
     </main>
 
-    <aside class="artwork" aria-hidden="true">
-      <canvas id="art"></canvas>
-      <div class="art-caption">
-        <p class="quote">
-          움직일 동기는 <span class="em">확고한 비전</span>에서 나온다.<br>
-          비전이 없는 사람일수록 동기부여만 찾게 되는 것.
-        </p>
-      </div>
+    <aside class="sky">
+      <canvas id="art" aria-hidden="true"></canvas>
+      <blockquote class="epigraph">
+        움직일 동기는 확고한 비전에서 나온다.<br>
+        비전이 없는 사람일수록 동기부여만 찾게 되는 것.
+      </blockquote>
     </aside>
   </div>
+
+  <!-- 시장 데이터 스냅샷. data/market.json을 읽지 못할 때 이 값을 씁니다 -->
+  <script type="application/json" id="market-fallback">{"updated":"2026-12-04","note":"시안용 스냅샷. 자동 갱신 연결 전.","series":{"nasdaq":{"points":[["2026-09-01",26099.77],["2026-09-02",26217.83],["2026-09-03",26584.06],["2026-09-04",26506.99],["2026-09-08",26421.41],["2026-09-09",26253.34],["2026-09-10",26081.72],["2026-09-11",26333.04],["2026-09-14",26186.41],["2026-09-15",25981.57],["2026-09-16",25978.42],["2026-09-17",26418.3],["2026-09-18",26522.55],["2026-09-21",27122.09],["2026-09-22",27244.28],["2026-09-23",26936.04],["2026-09-24",26939.37],["2026-09-25",27068.72],["2026-09-28",26820.38],["2026-09-29",26797.54],["2026-09-30",26861.06],["2026-10-01",26871.6],["2026-10-02",27190.86],["2026-10-05",27477.31],["2026-10-06",27599.89],["2026-10-07",27538.69],["2026-10-08",27193.34],["2026-10-09",27366.17],["2026-10-12",27245.9],["2026-10-13",27204.38],["2026-10-14",26692.87],["2026-10-15",26713.03],["2026-10-16",26140.03],["2026-10-19",26430.89],["2026-10-20",26424.82],["2026-10-21",26702.86],["2026-10-22",26008.86],["2026-10-23",25955.34],["2026-10-26",26169.38],["2026-10-27",26477.81],["2026-10-28",26549.85],["2026-10-29",26184.72],["2026-10-30",25437.0],["2026-11-02",25164.36],["2026-11-03",25372.01],["2026-11-04",25736.51],["2026-11-05",24315.0],["2026-11-06",24579.42],["2026-11-09",25253.14],["2026-11-10",25065.87],["2026-11-11",25466.19],["2026-11-12",25366.09],["2026-11-13",25136.27],["2026-11-16",24509.76],["2026-11-17",24328.38],["2026-11-18",24429.88],["2026-11-19",23879.2],["2026-11-20",22617.73],["2026-11-23",24089.56],["2026-11-24",23733.54],["2026-11-25",23585.8],["2026-11-27",24129.5],["2026-11-30",24479.21],["2026-12-01",24800.05],["2026-12-02",24689.01]]},"ant":{"ipo":83,"points":[["2026-11-19",97.17],["2026-11-20",88.91],["2026-11-23",87.64],["2026-11-24",81.91],["2026-11-25",82.79],["2026-11-27",91.88],["2026-11-30",106.45],["2026-12-01",110.76],["2026-12-02",111.78],["2026-12-03",121.04]]},"us10y":{"points":[["2026-09-01",4.79],["2026-09-02",4.79],["2026-09-03",4.77],["2026-09-04",4.78],["2026-09-08",4.8],["2026-09-09",4.83],["2026-09-10",4.95],["2026-09-11",4.96],["2026-09-14",4.97],["2026-09-15",5.0],["2026-09-16",5.01],["2026-09-17",4.94],["2026-09-18",5.01],["2026-09-21",4.96],["2026-09-22",4.96],["2026-09-23",5.11],["2026-09-24",5.18],["2026-09-25",5.17],["2026-09-28",5.24],["2026-09-29",5.26],["2026-09-30",5.29],["2026-10-01",5.24],["2026-10-02",5.28],["2026-10-05",5.31],["2026-10-06",5.27],["2026-10-07",5.28],["2026-10-08",5.22],["2026-10-09",5.24],["2026-10-13",5.21],["2026-10-14",5.19],["2026-10-15",5.1],["2026-10-16",5.09],["2026-10-19",5.15],["2026-10-20",5.12],["2026-10-21",5.13],["2026-10-22",4.96],["2026-10-23",5.0],["2026-10-26",5.0],["2026-10-27",4.99],["2026-10-28",5.05],["2026-10-29",4.98],["2026-10-30",4.94],["2026-11-02",4.91],["2026-11-03",4.95],["2026-11-04",4.9],["2026-11-05",4.84],["2026-11-06",4.86],["2026-11-09",4.88],["2026-11-10",4.98],["2026-11-12",5.1],["2026-11-13",5.15],["2026-11-16",5.12],["2026-11-17",5.1],["2026-11-18",5.07],["2026-11-19",5.04],["2026-11-20",4.92],["2026-11-23",4.92],["2026-11-24",4.91],["2026-11-25",4.85],["2026-11-27",4.94],["2026-11-30",4.93]]},"b200":{"points":[["2026-09-04",6.38],["2026-09-05",6.46],["2026-09-06",6.72],["2026-09-07",6.75],["2026-09-08",6.74],["2026-09-09",6.86],["2026-09-10",6.89],["2026-09-11",6.82],["2026-09-12",6.82],["2026-09-13",7.2],["2026-09-14",7.13],["2026-09-15",7.19],["2026-09-16",7.03],["2026-09-17",7.14],["2026-09-18",7.31],["2026-09-19",7.56],["2026-09-20",7.71],["2026-09-21",7.71],["2026-09-22",7.84],["2026-09-23",7.97],["2026-09-24",8.02],["2026-09-25",8.05],["2026-09-26",8.05],["2026-09-27",8.09],["2026-09-28",8.13],["2026-09-29",8.12],["2026-09-30",8.05],["2026-10-01",7.91],["2026-10-02",7.88],["2026-10-03",7.8],["2026-10-04",7.62],["2026-10-05",7.55],["2026-10-06",7.57],["2026-10-07",7.52],["2026-10-08",7.51],["2026-10-09",7.47],["2026-10-10",7.53],["2026-10-11",7.38],["2026-10-12",7.45],["2026-10-13",7.9],["2026-10-14",7.89],["2026-10-15",7.93],["2026-10-16",8.3],["2026-10-17",8.51],["2026-10-18",8.49],["2026-10-19",8.41],["2026-10-20",9.16],["2026-10-21",9.37],["2026-10-22",9.39],["2026-10-23",9.59],["2026-10-24",9.58],["2026-10-25",9.76],["2026-10-26",9.72],["2026-10-27",9.7],["2026-10-28",9.85],["2026-10-29",9.84],["2026-10-30",9.77],["2026-10-31",9.54],["2026-11-01",9.44],["2026-11-02",9.41],["2026-11-03",9.41],["2026-11-04",9.45],["2026-11-05",9.46],["2026-11-06",9.53],["2026-11-07",9.88],["2026-11-08",9.94],["2026-11-09",9.9],["2026-11-10",9.9],["2026-11-11",9.84],["2026-11-12",9.78],["2026-11-13",9.72],["2026-11-14",9.66],["2026-11-15",9.66],["2026-11-16",9.7],["2026-11-17",9.43],["2026-11-18",9.21],["2026-11-19",9.17],["2026-11-20",9.1],["2026-11-21",9.09],["2026-11-22",9.08],["2026-11-23",9.06],["2026-11-24",9.07],["2026-11-25",9.76],["2026-11-26",9.78],["2026-11-27",9.64],["2026-11-28",9.53],["2026-11-29",9.49],["2026-11-30",9.25],["2026-12-01",8.95],["2026-12-02",8.92]]}}}</script>
 
   <script>
     document.getElementById('yr').textContent = new Date().getFullYear();
 
-    /* ---- follower figures ----------------------------------------------
-       숫자가 바뀌면 아래 두 값만 수정하면 됩니다.
-       (정적 사이트라 자동 갱신은 불가 — YouTube Data API 키를 쓰면 자동화 가능)
-       -------------------------------------------------------------------- */
+    /* ---- 구독자·팔로워 수: 숫자가 바뀌면 아래 두 값만 수정 ---- */
     const STATS = {
       youtube: 213000,     // 2026-06 기준
       instagram: 14900     // TODO: 실제 팔로워 수로 수정
@@ -595,60 +474,131 @@
     document.querySelectorAll('[data-stat]').forEach((el) => {
       const v = STATS[el.dataset.stat];
       if (v != null) el.textContent = formatKo(v);
-      else el.closest('.stat').remove();
+      else el.parentElement.remove();
     });
 
     /* =====================================================================
-       Generative artwork — a dawn on a quiet horizon.
-       Engraved guilloché circles, hairline orbits with slow satellites,
-       four-point star glints, and a constellation drifting upward.
+       시장 모니터
+       data/market.json = { series: { 이름: { points: [["YYYY-MM-DD", 값], ...] } } }
+       ===================================================================== */
+    (function () {
+      const GAUGES = {
+        nasdaq: { digits: 2 },
+        ant:    { digits: 2, prefix: '$', base: 'ipo', baseLabel: '공모가' },
+        us10y:  { digits: 2, unit: '%', bp: true },
+        b200:   { digits: 2, prefix: '$', unit: '/시간' }
+      };
+
+      const num = (v, d) => v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+      function delta(label, from, to, bp) {
+        const diff = bp ? (to - from) * 100 : (to / from - 1) * 100;
+        const shown = bp ? Math.abs(Math.round(diff)) + 'bp' : Math.abs(diff).toFixed(2) + '%';
+        const zero = bp ? Math.round(diff) === 0 : Math.abs(diff) < 0.005;
+        if (zero) return '<span>' + label + ' <b>보합</b></span>';
+        const up = diff > 0;
+        return '<span>' + label + ' <b class="' + (up ? 'up' : 'down') + '">' + (up ? '▲' : '▼') + ' ' + shown + '</b></span>';
+      }
+
+      function drawSpark(el, values, base, baseText) {
+        const W = 300, H = 44, pad = 4;
+        let min = Math.min.apply(null, values), max = Math.max.apply(null, values);
+        if (base != null) { min = Math.min(min, base); max = Math.max(max, base); }
+        const span = (max - min) || 1;
+        const x = (i) => (values.length > 1 ? (i / (values.length - 1)) * W : W);
+        const y = (v) => pad + (1 - (v - min) / span) * (H - pad * 2);
+        const d = values.map((v, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1)).join(' ');
+
+        let html = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true">';
+        if (base != null) html += '<line class="base" x1="0" x2="' + W + '" y1="' + y(base).toFixed(1) + '" y2="' + y(base).toFixed(1) + '"/>';
+        html += '<path class="line" d="' + d + '"/></svg>';
+        html += '<i class="dot" style="left:100%;top:' + ((y(values[values.length - 1]) / H) * 100).toFixed(1) + '%"></i>';
+        if (base != null) html += '<span class="base-label" style="top:' + ((y(base) / H) * 100).toFixed(1) + '%">' + baseText + '</span>';
+        el.innerHTML = html;
+      }
+
+      function render(data) {
+        document.querySelectorAll('.gauge').forEach((row) => {
+          const key = row.dataset.series;
+          const cfg = GAUGES[key];
+          const s = data.series && data.series[key];
+          if (!cfg || !s || !s.points || !s.points.length) return;
+
+          const pts = s.points;
+          const last = pts[pts.length - 1];
+          const prev = pts.length > 1 ? pts[pts.length - 2] : null;
+          const values = pts.map((p) => p[1]);
+          const base = cfg.base ? s[cfg.base] : null;
+
+          // 30일 전(이전 가장 가까운 날) 값
+          const cutoff = new Date(new Date(last[0]).getTime() - 30 * 864e5).toISOString().slice(0, 10);
+          let ago = null;
+          for (let i = pts.length - 1; i >= 0; i--) { if (pts[i][0] <= cutoff) { ago = pts[i]; break; } }
+
+          drawSpark(row.querySelector('.spark'), values, base,
+            base != null ? cfg.baseLabel + ' ' + (cfg.prefix || '') + num(base, 0) : '');
+
+          row.querySelector('.now').innerHTML = (cfg.prefix || '') + num(last[1], cfg.digits)
+            + (cfg.unit ? '<span class="unit">' + cfg.unit + '</span>' : '');
+
+          let d = '';
+          if (prev) d += delta('전일', prev[1], last[1], cfg.bp);
+          if (base != null) d += delta(cfg.baseLabel + ' 대비', base, last[1], false);
+          else if (ago) d += delta('30일', ago[1], last[1], cfg.bp);
+          row.querySelector('.delta').innerHTML = d;
+
+          const dt = new Date(last[0] + 'T00:00:00');
+          row.querySelector('.asof').textContent = (dt.getMonth() + 1) + '월 ' + dt.getDate() + '일 기준';
+
+          row.setAttribute('aria-label', row.querySelector('h3').textContent + ' '
+            + (cfg.prefix || '') + num(last[1], cfg.digits) + (cfg.unit || ''));
+        });
+      }
+
+      const fallback = JSON.parse(document.getElementById('market-fallback').textContent);
+      render(fallback);
+      if (location.protocol.indexOf('http') === 0) {
+        fetch('data/market.json', { cache: 'no-store' })
+          .then((r) => (r.ok ? r.json() : Promise.reject()))
+          .then(render)
+          .catch(function () {});
+      }
+    })();
+
+    /* =====================================================================
+       밤하늘. 지평선 위로 뜬 해, 그 둘레를 도는 궤도,
+       천천히 위로 흐르는 별자리와 이따금 떨어지는 별똥별.
+       해의 위치는 CSS의 --sun-x, --sun-y 로 정한다.
        ===================================================================== */
     (function () {
       const canvas = document.getElementById('art');
       const ctx = canvas.getContext('2d');
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      // palette
       const champagne = (a) => 'rgba(231, 209, 168, ' + a + ')';
       const ivory     = (a) => 'rgba(244, 240, 232, ' + a + ')';
       const ember     = (a) => 'rgba(255, 150, 80, '  + a + ')';
 
-      let w = 0, h = 0, dpr = 1;
-      let particles = [];
-      let glints = [];
-      let t = 0;
-
-      // gentle pointer parallax + the occasional shooting star
-      const pointer = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5 };
-      let meteors = [];
-      let lastMeteor = 0;
-      let nextAmbient = 600;     // an unprompted one now and then
+      let w = 0, h = 0, dpr = 1, sunX = 0.56, sunY = 0.68;
+      let particles = [], glints = [], meteors = [];
+      let t = 0, lastMeteor = 0, nextAmbient = 600;
 
       function spawnMeteor(nearX, nearY) {
         let x, y;
         if (nearX != null && nearX > -40 && nearX < w + 40 && nearY > -40 && nearY < h * 0.8) {
-          // born a little above where the eye is
           x = nearX + (Math.random() - 0.5) * 140;
           y = Math.max(16, nearY - 60 - Math.random() * 90);
         } else {
-          x = w * (0.2 + Math.random() * 0.7);
+          x = w * (0.3 + Math.random() * 0.6);
           y = h * (0.05 + Math.random() * 0.3);
         }
-        const ang = Math.PI * (0.6 + Math.random() * 0.22);   // falling down-left
+        const ang = Math.PI * (0.6 + Math.random() * 0.22);
         const sp = 2.6 + Math.random() * 2.2;
-        meteors.push({
-          x, y,
-          vx: Math.cos(ang) * sp,
-          vy: Math.sin(ang) * sp,
-          life: 0,
-          max: 55 + Math.random() * 35,
-          tail: 50 + Math.random() * 50
-        });
+        meteors.push({ x, y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp,
+                       life: 0, max: 55 + Math.random() * 35, tail: 50 + Math.random() * 50 });
       }
 
       window.addEventListener('pointermove', (e) => {
-        pointer.tx = e.clientX / window.innerWidth;
-        pointer.ty = e.clientY / window.innerHeight;
         if (reduceMotion) return;
         const now = performance.now();
         if (now - lastMeteor > 2600 && Math.random() < 0.03) {
@@ -658,6 +608,11 @@
         }
       }, { passive: true });
 
+      function cssPercent(name, fallback) {
+        const v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name));
+        return isNaN(v) ? fallback : v / 100;
+      }
+
       function resize() {
         const rect = canvas.parentElement.getBoundingClientRect();
         dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -666,42 +621,36 @@
         canvas.width = Math.round(w * dpr);
         canvas.height = Math.round(h * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        sunX = cssPercent('--sun-x', 0.56);
+        sunY = cssPercent('--sun-y', 0.68);
         initField();
         if (reduceMotion) draw();
       }
 
       function initField() {
+        const R = Math.min(w, h);
         const count = Math.round(Math.min(64, (w * h) / 22000));
         particles = [];
         for (let i = 0; i < count; i++) {
           particles.push({
-            x: Math.random() * w,
-            y: Math.random() * h,
+            x: Math.random() * w, y: Math.random() * h,
             r: 0.5 + Math.random() * 1.3,
-            vy: 0.04 + Math.random() * 0.12,           // a slow, patient rise
+            vy: 0.04 + Math.random() * 0.12,
             drift: (Math.random() - 0.5) * 0.08,
             phase: Math.random() * Math.PI * 2,
             warm: Math.random() < 0.18
           });
         }
-        // sparse engraved star glints, kept away from the lower glow
+        // 십자 별빛은 해의 빛무리에서 떨어뜨려 놓는다
         glints = [];
-        const gn = 7;
-        for (let i = 0; i < gn; i++) {
-          glints.push({
-            x: w * (0.08 + Math.random() * 0.84),
-            y: h * (0.06 + Math.random() * 0.45),
-            s: 2.5 + Math.random() * 4,
-            phase: Math.random() * Math.PI * 2,
-            speed: 0.006 + Math.random() * 0.008
-          });
+        let guard = 0;
+        while (glints.length < 7 && guard++ < 200) {
+          const x = w * (0.08 + Math.random() * 0.84);
+          const y = h * (0.06 + Math.random() * 0.84);
+          if (Math.hypot(x - w * sunX, y - h * sunY) < R * 0.42) continue;
+          glints.push({ x, y, s: 2.5 + Math.random() * 4,
+                        phase: Math.random() * Math.PI * 2, speed: 0.006 + Math.random() * 0.008 });
         }
-      }
-
-      function sunCenter() {
-        const px = (pointer.x - 0.5) * 10;
-        const py = (pointer.y - 0.5) * 7;
-        return { x: w * 0.58 + px, y: h * 0.72 + py };
       }
 
       function drawGlint(g) {
@@ -714,7 +663,6 @@
         ctx.moveTo(g.x - s, g.y); ctx.lineTo(g.x + s, g.y);
         ctx.moveTo(g.x, g.y - s); ctx.lineTo(g.x, g.y + s);
         ctx.stroke();
-        // small diamond heart
         ctx.fillStyle = ivory(a * 0.9);
         ctx.beginPath();
         ctx.arc(g.x, g.y, 0.8, 0, Math.PI * 2);
@@ -724,45 +672,48 @@
       function draw() {
         ctx.clearRect(0, 0, w, h);
 
-        // --- sky: deep ink warming toward the horizon
+        const s = { x: w * sunX, y: h * sunY };
+        const R = Math.min(w, h);
+
+        // 하늘: 깊은 남색 바탕에, 해 가까이만 데워진다
         const sky = ctx.createLinearGradient(0, 0, 0, h);
-        sky.addColorStop(0, '#07070a');
-        sky.addColorStop(0.5, '#0b0a10');
-        sky.addColorStop(0.82, '#150f15');
-        sky.addColorStop(1, '#1e1216');
+        sky.addColorStop(0, '#070912');
+        sky.addColorStop(1, '#0e0d1a');
         ctx.fillStyle = sky;
         ctx.fillRect(0, 0, w, h);
 
-        const s = sunCenter();
-        const R = Math.min(w, h);
+        const haze = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, R * 1.25);
+        haze.addColorStop(0, 'rgba(70, 28, 30, 0.8)');
+        haze.addColorStop(0.5, 'rgba(40, 18, 32, 0.38)');
+        haze.addColorStop(1, 'rgba(40, 18, 32, 0)');
+        ctx.fillStyle = haze;
+        ctx.fillRect(0, 0, w, h);
 
-        // --- layered glow (kept soft and low)
         const breathe = reduceMotion ? 0 : Math.sin(t * 0.008) * 0.03;
-        const glowR = R * (0.5 + breathe);
+        const glowR = R * (0.62 + breathe);
         const glow = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, glowR);
-        glow.addColorStop(0, 'rgba(255, 142, 66, 0.42)');
-        glow.addColorStop(0.3, 'rgba(250, 90, 0, 0.20)');
-        glow.addColorStop(0.6, 'rgba(250, 90, 0, 0.06)');
+        glow.addColorStop(0, 'rgba(255, 142, 66, 0.5)');
+        glow.addColorStop(0.3, 'rgba(250, 90, 0, 0.22)');
+        glow.addColorStop(0.6, 'rgba(250, 90, 0, 0.07)');
         glow.addColorStop(1, 'rgba(250, 90, 0, 0)');
         ctx.fillStyle = glow;
         ctx.fillRect(0, 0, w, h);
 
-        // --- sun core
-        const coreR = R * 0.075;
+        const coreR = R * 0.085;
         const core = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, coreR);
-        core.addColorStop(0, 'rgba(255, 222, 184, 0.95)');
-        core.addColorStop(0.55, 'rgba(255, 146, 70, 0.8)');
+        core.addColorStop(0, 'rgba(255, 228, 196, 1)');
+        core.addColorStop(0.6, 'rgba(255, 160, 84, 0.9)');
         core.addColorStop(1, 'rgba(250, 90, 0, 0)');
         ctx.fillStyle = core;
         ctx.beginPath();
         ctx.arc(s.x, s.y, coreR, 0, Math.PI * 2);
         ctx.fill();
 
-        // --- hairline orbits, satellites gliding at a stately pace
+        // 궤도와 위성
         const rings = [
-          { rx: 0.30, tilt: 0.42, sat: 0.0026,  off: 0.6, alpha: 0.30, dash: null },
-          { rx: 0.47, tilt: 0.36, sat: -0.0017, off: 2.8, alpha: 0.22, dash: [1, 7] },
-          { rx: 0.66, tilt: 0.30, sat: 0.0011,  off: 4.4, alpha: 0.14, dash: null },
+          { rx: 0.30, tilt: 0.42, sat: 0.0026,  off: 5.4, alpha: 0.30, dash: null },
+          { rx: 0.47, tilt: 0.36, sat: -0.0017, off: 0.5, alpha: 0.22, dash: [1, 7] },
+          { rx: 0.66, tilt: 0.30, sat: 0.0011,  off: 5.9, alpha: 0.14, dash: null }
         ];
         rings.forEach((ring) => {
           const rx = R * ring.rx;
@@ -770,9 +721,8 @@
 
           ctx.save();
           ctx.translate(s.x, s.y);
-          ctx.rotate(-0.18);
+          ctx.rotate(-0.14);
 
-          // ring
           ctx.strokeStyle = champagne(ring.alpha);
           ctx.lineWidth = 0.7;
           ctx.setLineDash(ring.dash || []);
@@ -781,7 +731,6 @@
           ctx.stroke();
           ctx.setLineDash([]);
 
-          // satellite + trailing arc
           const a = (reduceMotion ? 1 : t) * ring.sat + ring.off;
           const sx = Math.cos(a) * rx;
           const sy = Math.sin(a) * ry;
@@ -810,12 +759,10 @@
           ctx.restore();
         });
 
-        // --- star glints
         glints.forEach(drawGlint);
 
-        // --- shooting stars
         meteors.forEach((m) => {
-          const env = Math.sin(Math.PI * (m.life / m.max));   // fade in, fade out
+          const env = Math.sin(Math.PI * (m.life / m.max));
           const len = m.tail * (0.6 + env * 0.4);
           const sp = Math.hypot(m.vx, m.vy);
           const tx = m.x - (m.vx / sp) * len;
@@ -840,7 +787,6 @@
           ctx.fill();
         });
 
-        // --- rising constellation, faint as breath
         const linkDist = Math.min(120, R * 0.16);
         ctx.lineWidth = 0.5;
         for (let i = 0; i < particles.length; i++) {
@@ -850,8 +796,7 @@
             const dx = p.x - q.x, dy = p.y - q.y;
             const d2 = dx * dx + dy * dy;
             if (d2 < linkDist * linkDist) {
-              const a = (1 - Math.sqrt(d2) / linkDist) * 0.11;
-              ctx.strokeStyle = champagne(a);
+              ctx.strokeStyle = champagne((1 - Math.sqrt(d2) / linkDist) * 0.11);
               ctx.beginPath();
               ctx.moveTo(p.x, p.y);
               ctx.lineTo(q.x, q.y);
@@ -861,40 +806,33 @@
         }
         particles.forEach((p) => {
           const tw = 0.55 + 0.45 * Math.sin(t * 0.02 + p.phase);
-          ctx.fillStyle = p.warm
-            ? ember(0.42 * tw + 0.16)
-            : ivory(0.4 * tw + 0.12);
+          ctx.fillStyle = p.warm ? ember(0.42 * tw + 0.16) : ivory(0.4 * tw + 0.12);
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
           ctx.fill();
         });
 
-        // --- a hairline horizon
-        const horizonY = s.y;
+        // 지평선
         const hor = ctx.createLinearGradient(0, 0, w, 0);
         hor.addColorStop(0, champagne(0));
-        hor.addColorStop(0.5, champagne(0.16));
+        hor.addColorStop(Math.min(0.9, Math.max(0.1, sunX)), champagne(0.18));
         hor.addColorStop(1, champagne(0));
         ctx.strokeStyle = hor;
         ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.moveTo(0, horizonY);
-        ctx.lineTo(w, horizonY);
+        ctx.moveTo(0, s.y);
+        ctx.lineTo(w, s.y);
         ctx.stroke();
       }
 
       function step() {
         t++;
-        pointer.x += (pointer.tx - pointer.x) * 0.04;
-        pointer.y += (pointer.ty - pointer.y) * 0.04;
-
         meteors.forEach((m) => { m.life++; m.x += m.vx; m.y += m.vy; });
         meteors = meteors.filter((m) => m.life < m.max);
         if (--nextAmbient <= 0) {
           spawnMeteor(null, null);
-          nextAmbient = 700 + Math.random() * 700;   // roughly every 12-24s
+          nextAmbient = 700 + Math.random() * 700;
         }
-
         particles.forEach((p) => {
           p.y -= p.vy;
           p.x += p.drift + Math.sin(t * 0.006 + p.phase) * 0.06;
@@ -902,7 +840,6 @@
           if (p.x < -6) p.x = w + 6;
           if (p.x > w + 6) p.x = -6;
         });
-
         draw();
         requestAnimationFrame(step);
       }
