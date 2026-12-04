@@ -131,9 +131,10 @@
       line-height: 1;
       letter-spacing: -0.035em;
     }
+    /* 영문 이름은 한글 이름 오른쪽, 같은 줄에 둔다. 폭이 모자라면 아래로 내려간다 */
     h1 .latin {
-      display: block;
-      margin-top: 0.3em;
+      display: inline-block;
+      margin-left: 0.3em;
       font-family: var(--latin);
       font-style: italic;
       font-size: 0.46em;
@@ -143,7 +144,7 @@
       color: var(--ink-3);
     }
     .lede {
-      margin: 20px 0 0;
+      margin: 22px 0 0;
       font-family: var(--latin);
       font-style: italic;
       font-size: clamp(19px, 1.5vw, 22px);
@@ -283,7 +284,7 @@
 
     /* ───── 좁은 화면: 하늘이 위, 종이가 아래 ───── */
     @media (max-width: 960px) {
-      :root { --sun-x: 74%; --sun-y: 84%; --sky-h: max(80vh, 540px); }
+      :root { --sun-x: 78%; --sun-y: 58%; --sky-h: max(80vh, 540px); }
       @supports (height: 1svh) { :root { --sky-h: max(80svh, 540px); } }
 
       .page { display: flex; flex-direction: column; align-items: stretch; position: relative; }
@@ -318,7 +319,7 @@
         bottom: 100%;
         padding: 0 0 38px;
       }
-      h1 { font-size: clamp(64px, 17vw, 92px); }
+      h1 { font-size: clamp(50px, 14.2vw, 84px); }
       h1 .latin { color: var(--ink-2); }
       .lede { font-size: 20px; }
 
